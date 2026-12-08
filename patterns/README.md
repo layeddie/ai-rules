@@ -22,7 +22,7 @@
 
 | Category | Files | When to Use |
 |-----------|-------|--------------|
-| **State Management** | genserver.md, ets_performance.md, concurrent_tasks.md | GenServer, caching, concurrency |
+| **State Management** | genserver.md, [genserver-router.md](genserver-router.md), ets_performance.md, concurrent_tasks.md | GenServer, caching, concurrency |
 | **Web Patterns** | liveview.md, phoenix_controllers.md | LiveView, controllers, uploads |
 | **Ash Framework** | ash_resources.md, migration_strategies.md | Resources, migrations, policies |
 | **OTP/Supervision** | otp_supervisor.md, exunit_testing.md (GenServer tests) | Supervisors, process trees, testing |
