@@ -13,6 +13,11 @@ This repository has evolved through several iterations across multiple models an
 
 ## 🎯 Objective
 
+- Standardize Elixir/Phoenix/Ash/Nix/Nerves planning, implementation and review.
+- Keep shared guidance portable across agent tools and model providers.
+- Package domain knowledge in `roles/`, `skills/`, `patterns/` and `templates/`.
+- Keep default instructions compact; load detailed references on demand.
+
 Create a **subscription-free**, standards-based starting point for Elixir/BEAM projects that works with:
 
 - OpenCode (primary tool) - Multi-session agentic development
@@ -70,9 +75,11 @@ and Scribe's one-action-per-file layout are optional patterns. Create modules
 and directories when their responsibility is needed.
 
 ## 🧠 Default AI Persona
+
 - **BEAMAI** (roles/beamai.md): Senior BEAM/Phoenix/Ash/Nerves/Nix expert with concise professional tone; use as default voice unless overridden by a role.
 
 ## 📑 Quickstart (Agents)
+
 - See `docs/quickstart-agents.md` for mode commands, directory map, and preflight checks.
 
 ---
@@ -116,11 +123,13 @@ opencode --config .opencode/opencode.build.json
 - Setup/search scripts: `scripts/arcana_setup.sh`, `scripts/arcana_ingest_ai_rules_docs.sh`, `scripts/arcana_search_ai_rules_docs.sh`
 - Guide: `docs/arcana-sidecar.md`
 
-**Optional Claude bridge (opt-in)**  
-- See `tools/claude/` for hooks/skills/templates tuned for Claude Code/Desktop.  
+**Optional Claude bridge (opt-in)**
+
+- See `tools/claude/` for hooks/skills/templates tuned for Claude Code/Desktop.
 - User-copyable versions live in `templates/claude/`; nothing is auto-enabled for OpenCode.
 
-**Reference snippets**  
+**Reference snippets**
+
 - Elixir idioms and small code examples: [elixir_examples.md](elixir_examples.md)
 
 ---
@@ -378,4 +387,5 @@ This repository includes ideas, patterns, and adaptation work informed by public
 Where content is inspired or adapted, this repo prefers paraphrased integration over verbatim copying and follows upstream license terms (for example, Apache-2.0/MIT where applicable).
 
 For local research/source inventory, see:
+
 - `/Users/elay14/projects/2026/elixir-ai/Elixir-AI-Development-Environment-Outline.md`

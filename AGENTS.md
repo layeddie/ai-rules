@@ -44,6 +44,18 @@ Safety: never expose secrets, never run destructive git/shell commands without e
 - `serena`: use for symbol-aware navigation and structured multi-file edits.
 - Keep `mgrep + serena` as standard `ai-rules` workflow; layer `usage_rules + codicil` to improve Phoenix/Elixir depth.
 
+## Runtime Evidence
+
+- When a safe development runtime bridge is available, use it to establish
+  loaded configuration, exact dependency docs, process state, logs, routes, or
+  development-database effects before guessing from source alone.
+- Keep source, tests, and Mix verification authoritative for edits; a runtime
+  may be stale, unloaded, or unrepresentative of an unexercised path.
+- Runtime inspection is development-only and read-first. Never infer that a
+  reachable environment is safe to query or mutate.
+- Read the portability notes in `skills/README.md#runtime-evidence` before
+  using the detailed historical examples in `skills/runtime-evidence/SKILL.md`.
+
 ## Common Commands
 
 ```bash
@@ -104,9 +116,11 @@ Before using unfamiliar tasks, check options with `mix help <task>`.
 - Default persona: `roles/beamai.md`
 - Role deep dives: `roles/*.md`
 - Skills index and specializations: `skills/README.md`, `skills/*/SKILL.md`
+- Runtime investigation: `skills/runtime-evidence/SKILL.md`
 - Quickstart and command map: `docs/quickstart-agents.md`
 - Search strategy: `docs/mixed-search-strategy.md`
 - Ash/OTP/LiveView/Nerves references: `patterns/`
+- Practitioner articles for Elixir, OTP, Nerves, and Nix design and testing decisions: `docs/experiential-beam-article-shortlist.md` (consult on demand).
 
 ## Tool-Specific Docs
 

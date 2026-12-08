@@ -15,3 +15,9 @@ erl_crash.dump
 !/docs/plans/
 /docs/plans/*
 !/docs/plans/nix_strategy_local_elixir_projects_implementation_plan_2026-02-21.md
+
+# Generated workspace state (keep local).
+/.termdock/
+/.opencode/package-lock.json
+# Collected source snapshot: no redistribution license established.
+/tools/claude/CLAUDE.md.ityonemo
