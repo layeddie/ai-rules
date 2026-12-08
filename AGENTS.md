@@ -27,6 +27,14 @@ Safety: never expose secrets, never run destructive git/shell commands without e
 - Check correctness first, then OTP/performance, then readability.
 - Focus on actionable findings and missing tests.
 
+## Elixir Coding Standard
+
+- Before Elixir planning, implementation or review, read
+  `docs/elixir-coding-standard.md` (or `ai-rules/docs/elixir-coding-standard.md`
+  from a consuming repository).
+- Apply its defaults with the project's framework, conventions and documented
+  exceptions. Consult evidence and detailed patterns on demand.
+
 ## Local Phoenix Tool Baseline
 
 - For local Phoenix/Ash development, use this baseline whenever available: `usage_rules`, `codicil`, `mgrep`, `serena`.
@@ -74,6 +82,11 @@ Before using unfamiliar tasks, check options with `mix help <task>`.
 - Avoid N+1 queries; preload/index deliberately.
 
 ## Test Reliability Rules
+
+- Choose unit, integration or property scope by the contract; see
+  `docs/elixir-coding-standard.md#testing-philosophy`.
+- Report executed, skipped and unverified work distinctly; coverage alone is
+  not a correctness guarantee.
 
 - Mirror source structure in tests.
 - Use `start_supervised!/1` for supervised process lifecycle in tests.

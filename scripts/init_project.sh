@@ -204,6 +204,26 @@ end
 EOF
 fi
 
+# Add an explicit entry point without overwriting project-owned instructions.
+if [ ! -e AGENTS.md ] && [ ! -L AGENTS.md ]; then
+    cat > AGENTS.md << 'EOF'
+# Project Agent Guide
+
+Read `project_requirements.md` and relevant project documentation first.
+
+## Elixir coding standard
+
+For Elixir planning, implementation and review, read
+`ai-rules/docs/elixir-coding-standard.md`.
+Apply its defaults with this project's framework, conventions
+and documented exceptions. Consult its evidence links on demand.
+
+Keep project-specific commands, architecture and exceptions in this file.
+EOF
+else
+    echo "Existing AGENTS.md preserved; add the shared coding-standard pointer if needed."
+fi
+
 # 12. Initial git commit
 echo -e "${GREEN}💾 Creating initial git commit...${NC}"
 git add .

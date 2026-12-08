@@ -1,6 +1,11 @@
 # Elixir-Scribe Folder Structure
 
-**Purpose**: Self-documenting folder structure pattern from elixir-scribe tool.
+**Purpose**: Optional folder structure from the elixir-scribe tool.
+
+Use this layout when it fits the project. The [coding standard](../docs/elixir-coding-standard.md)
+is the default: split by responsibility and contract. One action per file and
+extra directory layers are not requirements; folders alone do not enforce
+dependencies or authorization.
 
 ## Quick Start
 
@@ -48,14 +53,14 @@ lib/
 ## Key Characteristics
 
 ### 1. Self-Documenting
-- **Instant project understanding**: Folder structure reveals all domains, resources, and actions
-- **Navigation aid**: Developers can find features in seconds
-- **Onboarding**: New team members understand structure quickly
+- **Visible vocabulary**: Paths can reveal domain/resource/action organization
+- **Navigation aid**: Consistent names help locate related features
+- **Onboarding**: Names expose the capability organization
 
 ### 2. Single Responsibility
-- **One action per file**: Enforces SRP at file system level
-- **Clear module boundaries**: Each action is a separate module
-- **Reduced complexity**: Smaller, focused modules
+- **One action per file**: Optional extraction for a cohesive responsibility
+- **Explicit interfaces**: Separate modules still need deliberate contracts
+- **Trade-off**: Smaller modules can help focus; excessive wrappers increase navigation
 
 ### 3. Domain Boundaries
 - **Explicit structure**: Domains are top-level folders

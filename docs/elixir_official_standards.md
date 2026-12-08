@@ -1,6 +1,9 @@
 # Elixir Official Standards
 
-**Purpose**: Reference guide for official Elixir community standards and guidelines.
+**Purpose**: Summaries and links for Elixir language/community guidance.
+For this repository's application defaults, use the
+[coding standard](elixir-coding-standard.md). Consult the official documentation
+for the selected Elixir/dependency version when a precise rule matters.
 
 ## Official Sources
 
@@ -44,17 +47,12 @@ my_app/
 
 ## Naming Conventions
 
-### Project Names
+### Project Names and Namespaces
 
-```elixir
-# GOOD - snake_case
-defmodule MyApp.Accounts
-defmodule MyProject.Web
-
-# BAD - camelCase or mixed
-defmodule my_app.accounts
-defmodule MyProjectWeb
-```
+Use snake_case for project directories and application atoms, for example
+`my_project/` and `:my_project`. Modules use CamelCase, for example
+`MyProject.Accounts`. `MyProjectWeb` is a conventional Phoenix web namespace;
+`MyProject.Web` is a possible name, not a mandatory replacement.
 
 ### Module Names
 
