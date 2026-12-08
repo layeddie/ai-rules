@@ -458,3 +458,9 @@ Claude compatibility with `ai-rules` provides:
 - `PROJECT_INIT.md` - Project initialization
 - `../../roles/` - Role definitions
 - `../../skills/` - Skill documentation
+
+## Collected source references (on demand)
+
+See [source notes and limitations](source-reference-notes.md) for the Codicil
+reference and the local-only Pepper collection. They are research material,
+not an active Claude configuration or replacements for the shared standard.

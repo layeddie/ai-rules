@@ -13,6 +13,11 @@ This repository has evolved through several iterations across multiple models an
 
 ## 🎯 Objective
 
+- Standardize Elixir/Phoenix/Ash/Nix/Nerves planning, implementation and review.
+- Keep shared guidance portable across agent tools and model providers.
+- Package domain knowledge in `roles/`, `skills/`, `patterns/` and `templates/`.
+- Keep default instructions compact; load detailed references on demand.
+
 Create a **subscription-free**, standards-based starting point for Elixir/BEAM projects that works with:
 
 - OpenCode (primary tool) - Multi-session agentic development
@@ -30,49 +35,51 @@ Create a **subscription-free**, standards-based starting point for Elixir/BEAM p
 
 ---
 
-## 📁 Directory Structure (AI-Search Friendly, Single Responsibility)
+## Elixir Coding Standard
 
-```
-.
-├── ai-rules/               # This repo (symlink in generated projects)
-├── .opencode/              # Plan/Build/Review configs
-├── config/                 # Environment config only (no business logic)
+Start with [the coding standard](docs/elixir-coding-standard.md) for planning,
+implementation and review. It covers responsibility-based module splits,
+contexts, GenServer APIs, function heads, maps, persistence and testing.
+[The evidence companion](docs/elixir-coding-standard-evidence.md) is an on-demand
+reference; BEAMAI remains the role/tone definition.
+
+For existing projects, make `ai-rules/` available and add the
+[root AGENTS.md pointer](docs/elixir-coding-standard.md#use-in-a-coding-repository).
+The initializer adds it for new projects and preserves an existing AGENTS.md.
+
+## 📁 Directory Structure (Example)
+
+```text
+my_app/
+├── AGENTS.md                  # Project guidance + shared-standard pointer
+├── ai-rules/                  # Shared guidance checkout or local link
 ├── lib/
-│   ├── [app]/              # Elixir runtime entry + supervision
-│   │   ├── application.ex  # Top-level supervisor
-│   │   ├── registry/       # Registry + DynamicSupervisor
-│   │   └── support/        # Pure helpers (no IO/side effects)
-│   └── [app]_ash/          # Ash Domain Resource Action (Elixir‑Scribe style)
-│       ├── domains/        # Domain boundaries
-│       │   └── accounts/
-│       │       ├── resources/      # Ash Resources (schema + validations)
-│       │       ├── actions/        # Ash Actions (single responsibility)
-│       │       ├── policies/       # Authorization per resource
-│       │       └── notifiers/      # Side-effect handlers (email, pubsub)
-│       └── apis/            # Ash APIs that expose resources per domain
-├── lib/[app]_web/          # Phoenix LiveView (thin controllers, state in Ash)
-│   ├── endpoint.ex
-│   ├── router.ex
-│   ├── live/               # LiveViews / components
-│   └── controllers/        # Minimal glue, delegate to Ash actions
-├── priv/repo/              # Migrations & seeds
-├── test/                   # Mirrors lib/ for easy grep & coverage
-│   ├── support/            # DataCase/ConnCase factories
-│   ├── ash/                # Resource/action tests (unit, property-based)
-│   └── web/                # LiveView/Controller integration tests
-├── flake.nix               # Nix devshell (phoenix_ash/universal/nerves)
-└── project_requirements.md # Project + model/tool choices
+│   ├── my_app/
+│   │   ├── application.ex     # Supervision where required
+│   │   ├── accounts.ex        # Capability/context or Ash domain entry
+│   │   ├── accounts/
+│   │   │   └── user.ex        # Related schema/resource/value
+│   │   ├── orders.ex
+│   │   └── orders/            # Policy/data/effects as needed
+│   └── my_app_web/            # Phoenix representation and routing
+├── test/                      # Mirrors relevant source namespaces
+├── config/                    # Environment/runtime configuration
+├── priv/repo/                 # Migrations when using a repository
+├── flake.nix                  # Reproducible devshell when configured
+└── project_requirements.md    # Project-specific requirements/exceptions
 ```
 
-**Why this layout?**
-- Single Responsibility: Ash resources/actions/policies separated; controllers stay thin.
-- Searchable: Domains/resources/actions live under predictable paths for mgrep/rg.
-- Testable: `test/` mirrors `lib/` so coverage tools and agents find pairs quickly.
+Use the existing project's conventions. Ash resources/changes/checks belong
+under established domain/resource boundaries. A separate `_ash/` namespace
+and Scribe's one-action-per-file layout are optional patterns. Create modules
+and directories when their responsibility is needed.
 
 ## 🧠 Default AI Persona
+
 - **BEAMAI** (roles/beamai.md): Senior BEAM/Phoenix/Ash/Nerves/Nix expert with concise professional tone; use as default voice unless overridden by a role.
 
 ## 📑 Quickstart (Agents)
+
 - See `docs/quickstart-agents.md` for mode commands, directory map, and preflight checks.
 
 ---
@@ -116,12 +123,14 @@ opencode --config .opencode/opencode.build.json
 - Setup/search scripts: `scripts/arcana_setup.sh`, `scripts/arcana_ingest_ai_rules_docs.sh`, `scripts/arcana_search_ai_rules_docs.sh`
 - Guide: `docs/arcana-sidecar.md`
 
-**Optional Claude bridge (opt-in)**  
-- See `tools/claude/` for hooks/skills/templates tuned for Claude Code/Desktop.  
+**Optional Claude bridge (opt-in)**
+
+- See `tools/claude/` for hooks/skills/templates tuned for Claude Code/Desktop.
 - User-copyable versions live in `templates/claude/`; nothing is auto-enabled for OpenCode.
 
-**Reference snippets**  
-- Elixir idioms and small code examples: `/Users/elay14/projects/2026/ai-rules/elixir_examples.md`
+**Reference snippets**
+
+- Elixir idioms and small code examples: [elixir_examples.md](elixir_examples.md)
 
 ---
 
@@ -378,4 +387,5 @@ This repository includes ideas, patterns, and adaptation work informed by public
 Where content is inspired or adapted, this repo prefers paraphrased integration over verbatim copying and follows upstream license terms (for example, Apache-2.0/MIT where applicable).
 
 For local research/source inventory, see:
+
 - `/Users/elay14/projects/2026/elixir-ai/Elixir-AI-Development-Environment-Outline.md`

@@ -27,6 +27,14 @@ Safety: never expose secrets, never run destructive git/shell commands without e
 - Check correctness first, then OTP/performance, then readability.
 - Focus on actionable findings and missing tests.
 
+## Elixir Coding Standard
+
+- Before Elixir planning, implementation or review, read
+  `docs/elixir-coding-standard.md` (or `ai-rules/docs/elixir-coding-standard.md`
+  from a consuming repository).
+- Apply its defaults with the project's framework, conventions and documented
+  exceptions. Consult evidence and detailed patterns on demand.
+
 ## Local Phoenix Tool Baseline
 
 - For local Phoenix/Ash development, use this baseline whenever available: `usage_rules`, `codicil`, `mgrep`, `serena`.
@@ -35,6 +43,18 @@ Safety: never expose secrets, never run destructive git/shell commands without e
 - `mgrep`: use for conceptual discovery and broad semantic pattern search.
 - `serena`: use for symbol-aware navigation and structured multi-file edits.
 - Keep `mgrep + serena` as standard `ai-rules` workflow; layer `usage_rules + codicil` to improve Phoenix/Elixir depth.
+
+## Runtime Evidence
+
+- When a safe development runtime bridge is available, use it to establish
+  loaded configuration, exact dependency docs, process state, logs, routes, or
+  development-database effects before guessing from source alone.
+- Keep source, tests, and Mix verification authoritative for edits; a runtime
+  may be stale, unloaded, or unrepresentative of an unexercised path.
+- Runtime inspection is development-only and read-first. Never infer that a
+  reachable environment is safe to query or mutate.
+- Read the portability notes in `skills/README.md#runtime-evidence` before
+  using the detailed historical examples in `skills/runtime-evidence/SKILL.md`.
 
 ## Common Commands
 
@@ -75,6 +95,11 @@ Before using unfamiliar tasks, check options with `mix help <task>`.
 
 ## Test Reliability Rules
 
+- Choose unit, integration or property scope by the contract; see
+  `docs/elixir-coding-standard.md#testing-philosophy`.
+- Report executed, skipped and unverified work distinctly; coverage alone is
+  not a correctness guarantee.
+
 - Mirror source structure in tests.
 - Use `start_supervised!/1` for supervised process lifecycle in tests.
 - Avoid sleep-based synchronization in tests.
@@ -91,9 +116,11 @@ Before using unfamiliar tasks, check options with `mix help <task>`.
 - Default persona: `roles/beamai.md`
 - Role deep dives: `roles/*.md`
 - Skills index and specializations: `skills/README.md`, `skills/*/SKILL.md`
+- Runtime investigation: `skills/runtime-evidence/SKILL.md`
 - Quickstart and command map: `docs/quickstart-agents.md`
 - Search strategy: `docs/mixed-search-strategy.md`
 - Ash/OTP/LiveView/Nerves references: `patterns/`
+- Practitioner articles for Elixir, OTP, Nerves, and Nix design and testing decisions: `docs/experiential-beam-article-shortlist.md` (consult on demand).
 
 ## Tool-Specific Docs
 

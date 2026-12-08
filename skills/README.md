@@ -66,6 +66,38 @@ Skills are **focused technical modules** with specialized expertise in specific 
 
 ---
 
+### runtime-evidence
+
+**Portability**: The skill preserves detailed historical Pi/Tidewave examples.
+Discover the current host's tools and map capabilities before invoking any
+`elixir_*` names; the skill does not install a runtime bridge. Confirm the
+runtime is an authorized development environment, bound queries and output,
+and treat loaded code as potentially stale. Use source, tests and configured
+Mix checks to verify edits. Dependency additions and runtime mutations require
+project authorization. See [provenance and limitations](runtime-evidence/PI_ELIXIR_ORIGINAL_PROVENANCE.md).
+
+**Purpose**: Establish development-time Elixir/Phoenix behaviour with runtime
+evidence when a safe IEx, MCP, or editor integration is available.
+
+**Expertise**:
+- Choosing between runtime, AST/symbol, source, logs, database, and test evidence
+- Inspecting loaded configuration, dependency documentation, schemas, routes,
+  supervisors, processes, and bounded development data
+- Reproducing a hypothesis safely, then verifying a focused change
+- Keeping runtime access development-only, read-first, and capability-neutral
+
+**When to Use**:
+- Debugging a Phoenix, Ecto, or OTP issue whose behaviour is not clear from source
+- Checking a loaded API, dependency version, process state, or observed side effect
+- Working with Tidewave or another runtime-access integration
+
+**Invoked By**:
+- Backend Specialist (runtime diagnosis)
+- Reviewer (evidence before conclusions)
+- QA (reproduction and verification)
+
+---
+
 ### test-generation
 
 **Purpose**: Generating comprehensive Elixir tests using ExUnit following TDD principles.
